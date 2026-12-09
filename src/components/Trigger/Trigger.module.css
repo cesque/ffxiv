@@ -56,6 +56,8 @@
 
 .type {
     font-weight: normal;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
 .separator {
@@ -65,11 +67,13 @@
     border-radius: 100vw;
     align-self: center;
     transform: translateY(0.1ex);
+    flex-shrink: 0;
 }
 
 .triggerText {
     font-weight: bold;
     color: var(--color);
+    line-height: 1.2;
 }
 
 .type::first-letter,
