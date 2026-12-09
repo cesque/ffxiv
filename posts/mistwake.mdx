@@ -1,0 +1,47 @@
+export const meta = {
+    title: `Mistwake`,
+    type: 'dungeon',
+    difficulty: 'normal',
+    alias: ['treno catoblepas', 'amdusias', 'thundergust griffin', 'survivor of storms']
+}
+
+## Treno Catoblepas
+
+<Alert color="red" icon="warning">
+    Avoid hitting rocks with **Thunder II**, **Thunder III** or **Ray of Lightning** <Consequence>or the rocks will crumble, leaving you unable to dodge **Bedeviling Light**</Consequence>
+</Alert>
+
+<Trigger color="orange" type="on cast" trigger="Bedeviling Light">
+    Stand behind rocks <Consequence>or you will be petrified, and die instantly to the next roomwide AoE</Consequence>
+</Trigger>
+
+<Trigger color="orange" type="on cast" trigger="Petribreath">
+    Get behind boss
+</Trigger>
+
+## Amdusias
+
+<Trigger color="orange" type="on cast" trigger="Thunderclap Concerto">
+    Stand in the direction of the missing purple orb 
+    (either directly in front of or behind the boss)
+</Trigger>
+
+<Trigger color="orange" type="on cast" trigger="Galloping Thunder">
+    Dodge the boss charge, and dodge the orbs which explode shortly after the boss hits them
+
+    The remaining orbs all explode after the boss finishes all the charges
+</Trigger>
+
+**Thunder**: you have enough time to resolve the circle AoEs after you have dodged <Orange>**Thunderclap Concerto**</Orange>
+
+## Survivor of Storms: Thundergust Griffin
+
+<Trigger color="orange" type="on cast" trigger="Thundering Roar">
+    Dodge line AoEs indicated by the direction of the lightning bolts from the boss and the lightning orbs
+</Trigger>
+
+<Trigger color="orange" type="on cast" trigger="Fulgurous Fall">
+    Dodge boss line AoE, which also does a big knockback
+
+    Then dodge the perpendicular line AoE which follows
+</Trigger>
