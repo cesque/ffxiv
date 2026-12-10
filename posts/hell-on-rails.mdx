@@ -1,0 +1,81 @@
+import Alert from '@/components/Alert/Alert'
+
+export const meta = {
+    title: 'Hell on Rails',
+    type: 'trial',
+    difficulty: 'normal',
+    alias: ['siege engine', 'doomtrain'],
+}
+
+## Siege Engine: Doomtrain
+
+### Car 1
+
+<Trigger color="orange" type="on cast" trigger="Lightning Express">
+    Avoid standing in front of glowing blue portals on the lower row
+
+    Followed by a knockback
+</Trigger>
+
+<Trigger color="orange" type="on cast" trigger="Windpipe">
+    Run away from the boss
+</Trigger>
+
+### Car 2
+
+<Trigger color="orange" type="when" trigger="Electray">
+    Hide behind a box, on the opposite side from glowing turrets
+
+    <Alert color="blue" icon="warning">
+        Will be used after every mechanic
+    </Alert>
+</Trigger>
+
+<Trigger color="orange" type="on cast" trigger="Windpipe">
+    Use boxes to prevent being sucked in by boss
+</Trigger>
+
+
+### Car 3
+
+Teleporters will spawn which can move you up to the top platforms.
+
+<Trigger color="blue" type="when" trigger="Energy crackles between the Doomtrain's jaws...">
+    Get on top of platforms
+</Trigger>
+
+<Trigger color="blue" type="when" trigger="The Doomtrain's headlamp glows ominously...">
+    Get on the ground level
+</Trigger>
+
+<Trigger color="orange" type="on cast" trigger="Lightning Express">
+    Avoid standing in front of glowing blue portals - use teleporters to get high or low as needed
+</Trigger>
+
+### Circle arena
+
+<OnlyTank>
+    <Trigger color="orange" type="if targeted by" trigger="conal AoE">
+        **Tank**: Move to the edge to aim away from the party
+    </Trigger>
+</OnlyTank>
+
+<AllExceptTank>
+    **Non-tanks**: stay in the middle and dodge orange conal AoEs
+</AllExceptTank>
+
+### Car 4
+
+<Trigger color="orange" type="when" trigger="Aether condenses between the Doomtrain's hands...">
+    Move to south to dodge circle AoE
+    
+    After that, the circle AoE moves in a diamond and explodes when boss's hands touch
+</Trigger>
+
+<Trigger color="red" type="on cast" trigger="Derail">
+    Take teleporter at the south
+</Trigger>
+
+### Car 5
+
+No new mechanics, only repeats of previous ones.

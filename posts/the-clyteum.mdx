@@ -1,0 +1,49 @@
+import Alert from '@/components/Alert/Alert'
+
+export const meta = {
+    title: `The Clyteum`,
+    type: 'dungeon',
+    difficulty: 'normal',
+}
+
+## Eye of the Scorpion
+
+<Trigger color="orange" type="on cast" trigger="Petrifying Beam">
+    Conal AoE - move close to boss to dodge easier
+</Trigger>
+
+<Trigger color="orange" type="on cast" trigger="Motion Scanner">
+    Don't move while inside red line AoE
+</Trigger>
+
+## Chort
+
+<Trigger color="orange" type="on cast" trigger="Mortifying Flesh">
+    1. Don't stand in front of boss
+    2. Watch boss roll around the outside of the arena, and avoid standing in front of it
+    3. Get to center of arena to dodge knockback
+
+    <Alert color="yellow">
+        Later, the boss will do step 2 twice in a row
+    </Alert>
+</Trigger>
+
+<Trigger color="orange" type="on cast" trigger="Bodyweight Exorcism">
+    Stand in stack markers in the order they appeared
+</Trigger>
+
+## Masterful Manipulator: Malphas
+
+<Trigger color="orange" type="on cast" trigger="Void Dark">
+    Stand behind boss
+</Trigger>
+
+<Trigger color="orange" type="on cast" trigger="Puppet Strings/Puppet Pair">
+    Small puppets will do point-blank AoEs, and the big puppets will do a conal AoE
+
+    Stand near-ish the big puppet to dodge easier
+</Trigger>
+
+<Trigger color="orange" type="on cast" trigger="String Up">
+    Make sure you are moving when the indicator fills
+</Trigger>
