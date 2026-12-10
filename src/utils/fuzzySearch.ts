@@ -1,7 +1,7 @@
 import uFuzzy from '@leeoniya/ufuzzy'
 
-export default function fuzzySearch(haystack: any[], needle: string, accessor: (element: any) => string) {
-    if (haystack.length <= 1) return haystack
+export default function fuzzySearch<T>(haystack: T[], needle: string, accessor: (element: T) => string) {
+    if (haystack.length === 0) return haystack
 
     const fuzzy = new uFuzzy({})
 
@@ -12,7 +12,7 @@ export default function fuzzySearch(haystack: any[], needle: string, accessor: (
     if (!indices || !info || !order) return []
 
     const results = order.map((i) => {
-        const index = indices![i]
+        const index = indices[i]
         return haystack[index]
     })
 
