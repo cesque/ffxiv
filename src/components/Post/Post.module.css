@@ -1,5 +1,6 @@
 .container {
     padding: var(--spacing-large);
+    margin-bottom: 20dvh;
     position: relative;
 }
 
