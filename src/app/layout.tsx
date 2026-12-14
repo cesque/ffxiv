@@ -7,7 +7,7 @@ import { DM_Sans, DM_Serif_Display } from 'next/font/google'
 import classNames from 'classnames'
 import getPosts from '@/utils/getPosts'
 import { PostsProvider } from '@/components/PostsContext/PostsContext'
-import { SettingsContext, SettingsProvider } from '@/components/SettingsContext/SettingsContext'
+import { SettingsProvider } from '@/components/SettingsContext/SettingsContext'
 
 const display = DM_Serif_Display({
     weight: '400',

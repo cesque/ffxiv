@@ -1,6 +1,7 @@
-import { PostMeta } from '@/types/PostMeta'
-import { promises as fs } from 'fs'
-import path from 'path'
+import { promises as fs } from 'node:fs'
+import path from 'node:path'
+import type { MDXContent } from 'mdx/types'
+import type { PostMeta } from '@/types/PostMeta'
 
 const postsDir = path.join(process.cwd(), 'posts')
 
@@ -15,46 +16,43 @@ export interface Post {
     }
 }
 
+interface MdxPostModule {
+    default: MDXContent
+    meta: PostMeta
+}
+
 interface Data {
     posts: Post[]
     categories: string[]
 }
 
-let _data: Data | undefined = undefined
+let _data: Data | undefined
 
-async function collectMdxFiles(dir: string, root: string): Promise<string[]> {
-    const entries = await fs.readdir(dir, { withFileTypes: true })
-    const nested = await Promise.all(
-        entries.map(async (entry) => {
-            const fullPath = path.join(dir, entry.name)
+// keys are relative to `posts/`, e.g. `./dungeon/arr/foo.mdx`
+const postModules = import.meta.glob<MdxPostModule>('**/*.mdx', {
+    base: '../../posts',
+})
 
-            if (entry.isDirectory()) {
-                return collectMdxFiles(fullPath, root)
-            }
-
-            if (entry.name.endsWith('.mdx')) {
-                const relativePath = path.relative(root, fullPath).split(path.sep).join('/')
-                return [relativePath]
-            }
-            
-            return []
-        }),
-    )
-    return nested.flat()
+function globKey(filePath: string) {
+    return `./${filePath.replaceAll('\\', '/')}`
 }
 
-// next's `import('../../posts/' + path)` context only resolves files at the `posts/` root
-// @ts-expect-error webpack's `require.context` is not in node's types
-const postContext = require.context('../../posts', true, /\.mdx$/)
+function filePathFromGlobKey(key: string) {
+    return key.replace(/^\.\//, '')
+}
 
 export function importPost(filePath: string) {
-    return postContext('./' + filePath)
+    const load = postModules[globKey(filePath)]
+    if (!load) {
+        throw new Error(`post module not found: ${filePath}`)
+    }
+    return load()
 }
 
 export default async function getPosts() {
     if (_data) return _data
 
-    const filePaths = await collectMdxFiles(postsDir, postsDir)
+    const filePaths = Object.keys(postModules).map(filePathFromGlobKey)
     const seenSlugs = new Map<string, string>()
 
     const posts: Post[] = []
@@ -86,7 +84,7 @@ export default async function getPosts() {
     const categories: string[] = []
     for (const post of posts) {
         if (post.meta.belongsTo) {
-            categories.push(...post.meta.belongsTo.map((belongs: any) => belongs.name))
+            categories.push(...post.meta.belongsTo.map((belongs) => belongs.name))
         }
     }
 

@@ -32,19 +32,19 @@ import DutyPost from '@/components/Post/DutyPost'
 export async function generateStaticParams() {
     const { posts } = await getPosts()
 
-    return posts.map((post) => {
-        return [post.meta.type, post.slug]
-    })
+    return posts.map((post) => ({
+        slug: [post.meta.type, post.slug],
+    }))
 }
 
 interface Props {
-    params: {
+    params: Promise<{
         slug: string[]
-    }
-    searchParams: any
+    }>
 }
 
-export async function generateMetadata({ params: { slug } }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { slug } = await params
     const actualSlug = slug[slug.length - 1]
     const { meta } = await getPost(actualSlug)
 
@@ -57,7 +57,8 @@ export async function generateMetadata({ params: { slug } }: Props): Promise<Met
     }
 }
 
-export default async function PostPage({ params: { slug }, searchParams }: Props) {
+export default async function PostPage({ params }: Props) {
+    const { slug } = await params
     const actualSlug = slug[slug.length - 1]
     const { default: PostContent, meta, info } = await getPost(actualSlug)
 

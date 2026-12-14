@@ -1,10 +1,10 @@
 'use client'
 
-import { DutyDifficulty } from '@/types/DutyDifficulty'
-import { DutyType } from '@/types/DutyType'
+import { createContext, type ReactNode, useMemo, useState } from 'react'
+import type { DutyDifficulty } from '@/types/DutyDifficulty'
+import type { DutyType } from '@/types/DutyType'
 import fuzzySearch from '@/utils/fuzzySearch'
-import { Post } from '@/utils/getPosts'
-import { ReactNode, createContext, useMemo, useState } from 'react'
+import type { Post } from '@/utils/getPosts'
 
 const defaultValue: PostsContextValue = {
     posts: [],

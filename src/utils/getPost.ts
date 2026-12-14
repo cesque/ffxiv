@@ -9,7 +9,9 @@ export default async function getPost(slug: string) {
     }
 
     const post = await importPost(found.filePath)
-    post.info = found.info
 
-    return post
+    return {
+        ...post,
+        info: found.info,
+    }
 }
