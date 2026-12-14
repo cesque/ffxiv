@@ -1,20 +1,15 @@
-import { promises as fs } from 'fs'
-import path from 'path'
-
-const dirPath = path.join(process.cwd(), 'posts/')
+import getPosts, { importPost } from '@/utils/getPosts'
 
 export default async function getPost(slug: string) {
-    const post = await import('posts/' + slug + '.mdx')
+    const { posts } = await getPosts()
+    const found = posts.find((post) => post.slug === slug)
 
-    const postInfo = await fs.stat(path.join(dirPath, slug + '.mdx'))
-
-    const info = {
-        inode: postInfo.ino,
-        created: postInfo.birthtime.toISOString(),
-        modified: postInfo.mtime.toISOString(),
+    if (!found) {
+        throw new Error(`post not found: ${slug}`)
     }
 
-    post.info = info
+    const post = await importPost(found.filePath)
+    post.info = found.info
 
     return post
 }
