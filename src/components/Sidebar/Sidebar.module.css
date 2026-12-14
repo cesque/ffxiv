@@ -23,6 +23,9 @@
 }
 
 .listHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xsmall);
     text-transform: uppercase;
     font-weight: normal;
     font-size: 0.8rem;
@@ -32,6 +35,51 @@
     margin-bottom: var(--spacing-xsmall);
 
     color: var(--color-black-200);
+
+    cursor: pointer;
+}
+
+.listHeader::marker,
+.listHeader::-webkit-details-marker {
+    display: none;
+    content: '';
+}
+
+.listHeaderIcon {
+    width: 15px;
+    height: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.listHeaderIconPlus {
+    display: flex;
+}
+
+.listHeaderIconMinus {
+    display: none;
+}
+
+.details[open] {
+    .listHeaderIconPlus {
+        display: none;
+    }
+
+    .listHeaderIconMinus {
+        display: flex;
+    }
+}
+
+.listHeaderText {
+    margin: 0;
+}
+
+.listHeaderNumberOfPosts {
+    color: var(--color-red-300);
+    font-weight: 800;
+    margin-left: var(--spacing-small);
 }
 
 .list {

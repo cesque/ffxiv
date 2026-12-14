@@ -12,6 +12,9 @@ import Filters from './Filters/Filters'
 import Search from './Search/Search'
 import Settings from './Settings/Settings'
 
+import PlusIcon from '@/icons/plus.svg'
+import MinusIcon from '@/icons/minus.svg'
+
 interface ItemProps {
     name: string
     type: DutyType
@@ -36,7 +39,7 @@ function Item({ name, type, difficulty, slug }: ItemProps) {
 }
 
 export default function Sidebar() {
-    const { filteredPosts } = useContext(PostsContext)
+    const { posts, filteredPosts } = useContext(PostsContext)
 
     function getSection(type: DutyType) {
         const sectionPosts = filteredPosts
@@ -45,15 +48,30 @@ export default function Sidebar() {
 
         if (sectionPosts.length === 0) return null
 
+        const showNumberOfPosts = posts.length !== filteredPosts.length
+
         return (
             <section className={styles.section} key={type}>
-                <h2 className={styles.listHeader}>{type}</h2>
-                <ul className={styles.list}>
-                    {sectionPosts.map((post) => {
-                        const { title, type, difficulty } = post.meta
-                        return <Item name={title} slug={post.slug} difficulty={difficulty} type={type} key={post.slug} />
-                    })}
-                </ul>
+                <details className={styles.details}>
+                    <summary className={styles.listHeader}>
+                        <div className={classNames(styles.listHeaderIcon, styles.listHeaderIconPlus)}>
+                            <PlusIcon />
+                        </div>
+                        <div className={classNames(styles.listHeaderIcon, styles.listHeaderIconMinus)}>
+                            <MinusIcon />
+                        </div>
+                        <p className={styles.listHeaderText}>
+                            {type}
+                            {showNumberOfPosts && <span className={styles.listHeaderNumberOfPosts}>{sectionPosts.length}</span>}
+                        </p>
+                    </summary>
+                    <ul className={styles.list}>
+                        {sectionPosts.map((post) => {
+                            const { title, type, difficulty } = post.meta
+                            return <Item name={title} slug={post.slug} difficulty={difficulty} type={type} key={post.slug} />
+                        })}
+                    </ul>
+                </details>
             </section>
         )
     }
