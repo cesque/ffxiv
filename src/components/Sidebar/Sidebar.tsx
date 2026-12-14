@@ -5,7 +5,7 @@ import classNames from 'classnames'
 import { DutyType } from '@/types/DutyType'
 import { DutyDifficulty } from '@/types/DutyDifficulty'
 import Link from 'next/link'
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 import { PostsContext } from '../PostsContext/PostsContext'
 import useAccessibility from '@/utils/useAccessibility'
 import Filters from './Filters/Filters'
@@ -14,6 +14,7 @@ import Settings from './Settings/Settings'
 
 import PlusIcon from '@/icons/plus.svg'
 import MinusIcon from '@/icons/minus.svg'
+import ChevronLeftIcon from '@/icons/chevron-left.svg'
 
 interface ItemProps {
     name: string
@@ -40,6 +41,12 @@ function Item({ name, type, difficulty, slug }: ItemProps) {
 
 export default function Sidebar() {
     const { posts, filteredPosts } = useContext(PostsContext)
+
+    const [isOpen, setIsOpen] = useState(true)
+
+    function toggle() {
+        setIsOpen(!isOpen)
+    }
 
     function getSection(type: DutyType) {
         const sectionPosts = filteredPosts
@@ -77,21 +84,27 @@ export default function Sidebar() {
     }
 
     return (
-        <nav className={styles.sidebar}>
-            <div className={styles.content}>
-                <div className={styles.inner}>
-                    <Search />
-                    <Filters />
+        <nav className={classNames(styles.sidebar, { [styles.sidebarOpen]: isOpen })}>
+            <div className={styles.sidebarInner}>
+                <div className={styles.content}>
+                    <div className={styles.inner}>
+                        <Search />
+                        <Filters />
 
-                    {getSection('dungeon')}
-                    {getSection('trial')}
-                    {getSection('raid')}
+                        {getSection('dungeon')}
+                        {getSection('trial')}
+                        {getSection('raid')}
 
-                    {filteredPosts.length === 0 && <h2 className={styles.listHeader}>No results</h2>}
+                        {filteredPosts.length === 0 && <h2 className={styles.listHeader}>No results</h2>}
+                    </div>
                 </div>
+
+                <Settings />
             </div>
 
-            <Settings />
+            <button type="button" className={styles.toggleButton}>
+                <ChevronLeftIcon className={styles.toggleButtonIcon} onClick={toggle} />
+            </button>
         </nav>
     )
 }
