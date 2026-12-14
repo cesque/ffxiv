@@ -1,0 +1,32 @@
+export const meta = {
+    title: `The Sirensong Sea`,
+    type: 'dungeon',
+    expansion: 'sb',
+    difficulty: 'normal',
+    alias: ['lugat', 'governor', 'lorelei'],
+}
+
+## Lugat
+
+Stay close to the boss as much as possible to dodge <Orange>**Amorphous Applause**</Orange> (a half-room cleave)
+
+## The Governor
+
+<Trigger color="purple" type="on" trigger="Tethered (Enter Night)">
+    Run far from the boss to break the tether
+</Trigger>
+
+## Lorelei
+
+<Trigger color="red" type="before cast" trigger="Morbid Advance">
+    You will be forced to walk straight **forward** for a few seconds
+    
+    Face **towards** a safe path
+</Trigger>
+
+<Trigger color="red" type="before cast" trigger="Morbid Retreat">
+    You will be forced to walk straight **backward** for a few seconds
+    
+    Face directly **away** from a safe path
+</Trigger>
+
